@@ -1,26 +1,122 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: #07110d;
+  --color-surface: #0e1c16;
+  --color-glass: #43986e;
+  --color-primary: #43986e;
+  --color-primary-hover: #52b07f;
+  --color-primary-ink: #04140c;
+  --color-frio: #7fd3e6;
+  --color-calido: #f4a259;
+  --color-text: #eef5f1;
+  --color-muted: #a7bdb2;
+  --color-line: #1f3a2e;
+  --font-display: var(--font-sora);
+  --font-sans: var(--font-manrope);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-sora), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: rgba(67, 152, 110, 0.45);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-frio);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Vidrio #43986e */
+.glass {
+  background: rgba(67, 152, 110, 0.12);
+  border: 1px solid rgba(67, 152, 110, 0.35);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 20px 50px -24px rgba(0, 0, 0, 0.6);
+}
+
+.glass-strong {
+  background: rgba(67, 152, 110, 0.2);
+  border: 1px solid rgba(67, 152, 110, 0.45);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Spectral Tiles: baldosas de vidrio iluminadas desde abajo */
+.tiles-grid {
+  --tile: 72px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--tile), 1fr));
+  grid-auto-rows: var(--tile);
+  gap: 6px;
+  align-content: start;
+}
+
+@media (max-width: 640px) {
+  .tiles-grid {
+    --tile: 48px;
+  }
+}
+
+.tile {
+  border-radius: 10px;
+  background: rgba(67, 152, 110, 0.1);
+  border: 1px solid rgba(67, 152, 110, 0.3);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+@keyframes drift-a {
+  0% { transform: translate3d(-12%, 8%, 0) scale(1); }
+  50% { transform: translate3d(18%, -6%, 0) scale(1.2); }
+  100% { transform: translate3d(-12%, 8%, 0) scale(1); }
+}
+
+@keyframes drift-b {
+  0% { transform: translate3d(20%, 6%, 0) scale(1.1); }
+  50% { transform: translate3d(-16%, -4%, 0) scale(0.9); }
+  100% { transform: translate3d(20%, 6%, 0) scale(1.1); }
+}
+
+@keyframes drift-c {
+  0% { transform: translate3d(0%, 14%, 0) scale(0.9); }
+  50% { transform: translate3d(10%, 2%, 0) scale(1.15); }
+  100% { transform: translate3d(0%, 14%, 0) scale(0.9); }
+}
+
+.light-a { animation: drift-a 16s ease-in-out infinite; }
+.light-b { animation: drift-b 20s ease-in-out infinite; }
+.light-c { animation: drift-c 14s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .light-a, .light-b, .light-c { animation: none; }
 }
